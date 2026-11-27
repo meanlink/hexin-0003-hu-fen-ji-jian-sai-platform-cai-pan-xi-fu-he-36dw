@@ -97,6 +97,19 @@
 .piste-status:empty { display: none; }
 .piste-status[data-kind="error"] { color: var(--error); }
 .piste-status[data-kind="success"] { color: var(--accent); }
+.batch-desk { margin-bottom: 1.4rem; padding: 1.05rem 1.2rem; background: var(--surface); border-left: 3px solid var(--accent); }
+.batch-desk h2 { font-size: clamp(1.2rem, 1rem + .5vw, 1.6rem); margin-bottom: .35rem; }
+.batch-hint { color: var(--muted); max-width: 80ch; margin-bottom: .8rem; }
+.batch-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .45rem .8rem; margin-bottom: .8rem; }
+.batch-pick { display: flex; align-items: center; gap: .45rem; padding: .4rem .55rem; background: var(--matte); border: 1px solid var(--line); font-size: .9rem; }
+.batch-pick input { accent-color: var(--accent); }
+.batch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.batch-all { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .88rem; }
+.batch-all input { accent-color: var(--accent); }
+.cal-line { font-size: .85rem; color: var(--cal-lead) !important; }
+.cal-line strong { color: var(--accent); }
+.cal-flag, .cal-flag-inline { color: var(--error); font-size: .82rem; }
+.cal-flag-inline { margin-left: .35rem; padding: .05rem .35rem; border: 1px solid currentColor; white-space: nowrap; }
 @media (max-width: 1000px) {
   .desk-list { grid-template-columns: 1fr; }
   .touch-row { grid-template-columns: 65px minmax(0, 1fr) 108px; }

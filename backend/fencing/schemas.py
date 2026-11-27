@@ -26,6 +26,17 @@ class AssignmentInput(BaseModel):
     seat: str = Field(pattern=r"^[A-Z0-9-]{1,12}$")
 
 
+class BatchCaseRef(BaseModel):
+    bout_code: str = Field(pattern=r"^[A-Z0-9-]{3,20}$")
+    touch: int = Field(ge=1, le=30)
+
+
+class BatchAssignmentInput(BaseModel):
+    idempotency_key: str | None = Field(default=None, min_length=8, max_length=64,
+                                        pattern=r"^[A-Za-z0-9_-]{8,64}$")
+    cases: list[BatchCaseRef] | None = Field(default=None, max_length=100)
+
+
 class ResolutionInput(BaseModel):
     verdict: Verdict
     memo: str = Field(min_length=8, max_length=400)

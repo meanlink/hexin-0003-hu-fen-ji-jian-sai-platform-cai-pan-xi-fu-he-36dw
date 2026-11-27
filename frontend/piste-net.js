@@ -12,6 +12,11 @@ export const queueCase = (bout, touch) => api(`/bouts/${encodeURIComponent(bout)
 export const assignCase = (bout, touch, seat) => api(`/bouts/${encodeURIComponent(bout)}/reviews/${touch}/seat`, {
   method: "PUT", body: {seat},
 });
+export const batchAssignCases = (body, idempotencyKey) => api("/reviews/batch", {
+  method: "POST",
+  headers: idempotencyKey ? {"Idempotency-Key": idempotencyKey} : undefined,
+  body,
+});
 export const resolveCase = (bout, touch, values) => api(`/bouts/${encodeURIComponent(bout)}/reviews/${touch}/ruling`, {
   method: "PUT", body: values,
 });

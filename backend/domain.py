@@ -1,12 +1,18 @@
-from fastapi import APIRouter, Depends, Path
+from fastapi import APIRouter, Depends, Header, Path
 
 from infra.auth import access
 from infra.db import tx
 from infra.queue import enqueue
 
-from fencing import bouts, calibration, calls, reviews
+from fencing import assignment, bouts, calibration, calls, reviews
 from fencing.demo import seed
-from fencing.schemas import AssignmentInput, BoutInput, CallInput, ResolutionInput
+from fencing.schemas import (
+    AssignmentInput,
+    BatchAssignmentInput,
+    BoutInput,
+    CallInput,
+    ResolutionInput,
+)
 
 router = APIRouter()
 JOBS = {"piste-calibrate": calibration.compute}
@@ -61,6 +67,20 @@ def request_review(code: str, touch: int = Path(ge=1, le=30)):
 def assign_case(code: str, values: AssignmentInput, touch: int = Path(ge=1, le=30)):
     with tx() as db:
         return reviews.assign_case(db, code, touch, values.seat)
+
+
+@router.post("/reviews/batch", dependencies=[manager])
+def batch_assign(
+    values: BatchAssignmentInput,
+    idempotency_key: str | None = Header(default=None,
+                                         pattern=r"^[A-Za-z0-9_-]{8,64}$"),
+):
+    key = idempotency_key or values.idempotency_key
+    requested = None
+    if values.cases is not None:
+        requested = [item.model_dump() for item in values.cases]
+    with tx() as db:
+        return assignment.batch_assign(db, key, requested)
 
 
 @router.put("/bouts/{code}/reviews/{touch}/ruling", dependencies=[write])
